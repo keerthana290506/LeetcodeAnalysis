@@ -2,6 +2,10 @@ const {
   getProfile
 } = require("../services/leetcodeService");
 
+const {
+  getRecentSubmissions
+} = require("../services/problemService");
+
 const getUserProfile = async (req, res) => {
   try {
 
@@ -48,6 +52,31 @@ const getUserProfile = async (req, res) => {
   }
 };
 
+const getSubmissions = async (req, res) => {
+  try {
+
+    const { username } = req.params;
+
+    const submissions =
+      await getRecentSubmissions(username);
+
+    res.status(200).json({
+      success: true,
+      submissions
+    });
+
+  } catch (error) {
+
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch submissions"
+    });
+  }
+};
+
 module.exports = {
-  getUserProfile
+  getUserProfile,
+  getSubmissions
 };
