@@ -10,25 +10,10 @@ const getPatternAnalysis = async (req, res) => {
 
     const { username } = req.params;
 
-    // Check if analysis already exists
-    const existingAnalysis =
-      await Analysis.findOne({ username });
-
-    if (existingAnalysis) {
-
-      return res.status(200).json({
-        success: true,
-        cached: true,
-        username,
-        patterns: existingAnalysis
-      });
-    }
-
-    // Generate fresh analysis
     const patterns =
       await analyzePatterns(username);
 
-    // Save to MongoDB
+    // Save every analysis attempt
     await Analysis.create({
 
       username,
@@ -52,7 +37,6 @@ const getPatternAnalysis = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      cached: false,
       username,
       patterns
     });
@@ -65,9 +49,44 @@ const getPatternAnalysis = async (req, res) => {
       success: false,
       message: "Analysis failed"
     });
+
   }
+
+};
+
+const getAnalysisHistory = async (req, res) => {
+
+  try {
+
+    const { username } = req.params;
+
+    const history =
+      await Analysis
+        .find({ username })
+        .sort({ createdAt: -1 });
+
+    res.status(200).json({
+      success: true,
+      username,
+      totalAnalyses:
+        history.length,
+      history
+    });
+
+  } catch (error) {
+
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch history"
+    });
+
+  }
+
 };
 
 module.exports = {
-  getPatternAnalysis
+  getPatternAnalysis,
+  getAnalysisHistory
 };

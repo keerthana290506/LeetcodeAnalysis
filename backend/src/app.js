@@ -10,6 +10,7 @@ const analysisRoutes = require("./routes/analysisRoutes");
 const roadmapRoutes = require("./routes/roadmapRoutes");
 const reportRoutes = require("./routes/reportRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
+const authRoutes = require("./routes/authRoutes");
 app.get("/", (req, res) => {
   res.json({
     success: true,
@@ -22,5 +23,6 @@ app.use("/api/analysis", analysisRoutes);
 app.use("/api/roadmap", roadmapRoutes);
 app.use("/api/report",reportRoutes);
 app.use("/api/dashboard",dashboardRoutes);
+app.use("/api/auth",authRoutes);
 
 module.exports = app;

@@ -1,10 +1,18 @@
-const express =
-  require("express");
+const express = require("express");
+const authMiddleware = require("../middleware/authMiddleware");
 
-const {getPatternAnalysis} = require("../controllers/analysisController");
+const {
+  getPatternAnalysis,
+  getAnalysisHistory
+} = require("../controllers/analysisController");
 
-const router =
-  express.Router();
+const router = express.Router();
+
+router.get(
+  "/history/:username",
+  authMiddleware,
+  getAnalysisHistory
+);
 
 router.get(
   "/:username",
