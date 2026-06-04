@@ -6,6 +6,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 const leetcodeRoutes = require("./routes/leetcodeRoutes");
+const analysisRoutes = require("./routes/analysisRoutes");
 
 app.get("/", (req, res) => {
   res.json({
@@ -15,5 +16,6 @@ app.get("/", (req, res) => {
 
 });
 app.use("/api/leetcode", leetcodeRoutes);
+app.use("/api/analysis", analysisRoutes);
 
 module.exports = app;
