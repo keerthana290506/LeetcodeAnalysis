@@ -1,13 +1,13 @@
 const express = require("express");
 
 const {
-  getUserProfile
+  getUserProfile,getSubmissions
 } = require("../controllers/leetcodeController");
-const { getRecentSubmissions } = require("../controllers/leetcodeController");
+
 
 const router = express.Router();
 
 router.get("/:username", getUserProfile);
-router.get("/:username/submissions", getRecentSubmissions);
+router.get("/submissions/:username", getSubmissions);
 
 module.exports = router;

@@ -1,40 +1,107 @@
-const calculateReadiness =
-  require("../utils/readinessCalculator");
+const {
+  getRecentSubmissions,
+  getProblemTags
+} = require("./problemService");
 
-const analyzeUser = (stats) => {
+const analyzePatterns = async (username) => {
 
-  const readiness =
-    calculateReadiness(stats);
+  const submissions =
+    await getRecentSubmissions(username);
 
-  const weaknesses = [];
+  const patternCount = {};
 
-  if (stats.hard < 20) {
-    weaknesses.push("Hard Problems");
+  for (const problem of submissions) {
+
+    const details =
+      await getProblemTags(problem.titleSlug);
+
+    if (!details) continue;
+
+    details.topicTags.forEach(tag => {
+
+      if (!patternCount[tag.name]) {
+        patternCount[tag.name] = 0;
+      }
+
+      patternCount[tag.name]++;
+    });
   }
 
-  if (stats.medium < 100) {
-    weaknesses.push("Medium Problems");
-  }
-
-  const recommendations = [
+  const allPatterns = [
+    "Array",
+    "Hash Table",
+    "Two Pointers",
+    "Sliding Window",
+    "Stack",
+    "Queue",
+    "Linked List",
+    "Tree",
+    "Binary Tree",
+    "Binary Search Tree",
+    "Heap",
+    "Graph",
+    "DFS",
+    "BFS",
+    "Greedy",
+    "Backtracking",
     "Dynamic Programming",
-    "Graphs",
-    "Backtracking"
+    "Trie",
+    "Union Find",
+    "Binary Search"
   ];
 
+  const strongPatterns = [];
+  const weakPatterns = [];
+
+  for (const pattern of allPatterns) {
+
+    const count = patternCount[pattern] || 0;
+
+    if (count >= 3) {
+      strongPatterns.push(pattern);
+    }
+
+    if (count === 0) {
+      weakPatterns.push(pattern);
+    }
+  }
+
+  // Score based on solved submissions
+  const solvedScore = Math.min(
+    submissions.length * 2,
+    50
+  );
+
+  // Score based on pattern coverage
+  const patternScore =
+    strongPatterns.length * 10;
+
+  const readinessScore = Math.min(
+    solvedScore + patternScore,
+    100
+  );
+
+  let level = "Beginner";
+
+  if (readinessScore > 40)
+    level = "Intermediate";
+
+  if (readinessScore > 70)
+    level = "Advanced";
+
+  if (readinessScore > 90)
+    level = "Interview Ready";
+
   return {
-    readinessScore:
-      readiness.score,
-
-    level:
-      readiness.level,
-
-    weaknesses,
-
-    recommendations
+    patternCount,
+    strongPatterns,
+    weakPatterns,
+    readinessScore,
+    level,
+    recentProblemsAnalyzed: submissions.length
   };
 };
 
 module.exports = {
-  analyzeUser
+  analyzePatterns
 };

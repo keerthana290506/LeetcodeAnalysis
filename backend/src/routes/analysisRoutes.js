@@ -1,18 +1,14 @@
 const express =
   require("express");
 
-const {
-  getAnalysis
-} = require(
-  "../controllers/analysisController"
-);
+const {getPatternAnalysis} = require("../controllers/analysisController");
 
 const router =
   express.Router();
 
 router.get(
   "/:username",
-  getAnalysis
+  getPatternAnalysis
 );
 
 module.exports = router;

@@ -1,0 +1,69 @@
+{
+  "Array": [
+    "Two Sum",
+    "Best Time to Buy and Sell Stock",
+    "Maximum Subarray",
+    "Move Zeroes",
+    "Contains Duplicate"
+  ],
+
+  "Two Pointers": [
+    "Container With Most Water",
+    "Two Sum II - Input Array Is Sorted",
+    "3Sum",
+    "Valid Palindrome"
+  ],
+
+  "Sliding Window": [
+    "Longest Substring Without Repeating Characters",
+    "Minimum Window Substring",
+    "Permutation in String"
+  ],
+
+  "Binary Search": [
+    "Binary Search",
+    "Search a 2D Matrix",
+    "Find Minimum in Rotated Sorted Array",
+    "Search in Rotated Sorted Array"
+  ],
+
+  "Linked List": [
+    "Reverse Linked List",
+    "Merge Two Sorted Lists",
+    "Linked List Cycle"
+  ],
+
+  "Trees": [
+    "Maximum Depth of Binary Tree",
+    "Same Tree",
+    "Invert Binary Tree",
+    "Binary Tree Level Order Traversal"
+  ],
+
+  "Graphs": [
+    "Number of Islands",
+    "Clone Graph",
+    "Course Schedule",
+    "Pacific Atlantic Water Flow"
+  ],
+
+  "Heap": [
+    "K Closest Points to Origin",
+    "Top K Frequent Elements",
+    "Find Median from Data Stream"
+  ],
+
+  "Backtracking": [
+    "Subsets",
+    "Permutations",
+    "Combination Sum",
+    "N Queens"
+  ],
+
+  "Dynamic Programming": [
+    "Climbing Stairs",
+    "House Robber",
+    "Coin Change",
+    "Partition Equal Subset Sum"
+  ]
+}

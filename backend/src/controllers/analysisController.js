@@ -1,49 +1,73 @@
-const {
-  getProfile
-} = require("../services/leetcodeService");
+const Analysis = require("../models/Analysis");
 
 const {
-  analyzeUser
+  analyzePatterns
 } = require("../services/patternService");
 
-const getAnalysis =
-  async (req, res) => {
+const getPatternAnalysis = async (req, res) => {
 
   try {
 
-    const { username } =
-      req.params;
+    const { username } = req.params;
 
-    const user =
-      await getProfile(username);
+    // Check if analysis already exists
+    const existingAnalysis =
+      await Analysis.findOne({ username });
 
-    const stats =
-      user.submitStatsGlobal
-        .acSubmissionNum;
+    if (existingAnalysis) {
 
-    const result =
-      analyzeUser({
-        easy: stats[1].count,
-        medium: stats[2].count,
-        hard: stats[3].count
+      return res.status(200).json({
+        success: true,
+        cached: true,
+        username,
+        patterns: existingAnalysis
       });
+    }
+
+    // Generate fresh analysis
+    const patterns =
+      await analyzePatterns(username);
+
+    // Save to MongoDB
+    await Analysis.create({
+
+      username,
+
+      readinessScore:
+        patterns.readinessScore,
+
+      level:
+        patterns.level,
+
+      strongPatterns:
+        patterns.strongPatterns,
+
+      weakPatterns:
+        patterns.weakPatterns,
+
+      patternCount:
+        patterns.patternCount
+
+    });
 
     res.status(200).json({
       success: true,
+      cached: false,
       username,
-      ...result
+      patterns
     });
 
   } catch (error) {
 
+    console.error(error);
+
     res.status(500).json({
       success: false,
-      message:
-        "Analysis failed"
+      message: "Analysis failed"
     });
   }
 };
 
 module.exports = {
-  getAnalysis
+  getPatternAnalysis
 };

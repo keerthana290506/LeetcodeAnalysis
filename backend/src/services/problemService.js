@@ -21,6 +21,30 @@ const getRecentSubmissions = async (username) => {
   return response.data.data.recentAcSubmissionList;
 };
 
+const getProblemTags = async (titleSlug) => {
+  const query = `
+    query questionData($titleSlug: String!) {
+      question(titleSlug: $titleSlug) {
+        title
+        topicTags {
+          name
+        }
+      }
+    }
+  `;
+
+  const response = await axios.post(
+    "https://leetcode.com/graphql",
+    {
+      query,
+      variables: { titleSlug }
+    }
+  );
+
+  return response.data.data.question;
+};
+
 module.exports = {
-  getRecentSubmissions
+  getRecentSubmissions,
+  getProblemTags
 };

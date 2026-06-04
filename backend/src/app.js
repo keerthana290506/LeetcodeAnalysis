@@ -7,7 +7,9 @@ app.use(cors());
 app.use(express.json());
 const leetcodeRoutes = require("./routes/leetcodeRoutes");
 const analysisRoutes = require("./routes/analysisRoutes");
-
+const roadmapRoutes = require("./routes/roadmapRoutes");
+const reportRoutes = require("./routes/reportRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
 app.get("/", (req, res) => {
   res.json({
     success: true,
@@ -17,5 +19,8 @@ app.get("/", (req, res) => {
 });
 app.use("/api/leetcode", leetcodeRoutes);
 app.use("/api/analysis", analysisRoutes);
+app.use("/api/roadmap", roadmapRoutes);
+app.use("/api/report",reportRoutes);
+app.use("/api/dashboard",dashboardRoutes);
 
 module.exports = app;
